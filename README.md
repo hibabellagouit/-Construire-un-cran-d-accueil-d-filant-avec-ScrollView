@@ -1,70 +1,167 @@
-📱 Premier projet mobile avec React Native
-🎯 Description
+## 📱 Écran d’accueil défilant avec ScrollView (React Native)
+## 📖 Présentation
 
-Ce projet est une introduction au développement mobile avec React Native et Expo.
-L’objectif est de créer une application simple composée de composants réutilisables et d’une structure claire.
+Ce laboratoire montre comment transformer un écran d’accueil fixe en un écran défilant en utilisant le composant ScrollView de React Native.
 
-L’application affichera :
+L’écran affiche un texte volontairement long, avec une grande taille de police, dépassant la hauteur de l’écran. L’objectif est de permettre à l’utilisateur de faire défiler le contenu tout en conservant une bonne lisibilité, notamment grâce à une barre de défilement blanche adaptée à un thème sombre.
 
-Un header en haut de l’écran
+## 🎯 Objectifs
 
-Un contenu central
+Remplacer un conteneur fixe (View) par un conteneur défilant (ScrollView).
 
-Un footer avec une phrase de copyright
+Permettre le défilement vertical d’un contenu long.
 
-🧪 Contenu du lab
+Personnaliser l’apparence de l’indicateur de défilement.
 
-Dans ce lab, nous allons :
+Comprendre les différences d’usage entre View et ScrollView.
 
-Créer un nouveau projet React Native avec Expo.
+Tester le comportement sur émulateur ou appareil réel.
 
-Nettoyer le code généré automatiquement.
+## ✅ Prérequis
 
-Afficher un écran d’accueil simple.
+Un projet React Native existant (Expo ou React Native CLI).
 
-Créer un composant réutilisable Header.
+Un composant WelcomeScreen fonctionnel affichant un texte long.
 
-Créer un composant réutilisable Footer.
+Connaissances de base sur :
 
-Assembler les composants dans App.js.
+Les composants fonctionnels (function Component() { ... })
 
-✅ Objectifs pédagogiques
+Les composants View et Text
 
-À la fin de ce lab, l’étudiant sera capable de :
+Les imports et exports de modules.
 
-Créer un projet React Native avec create-expo-app.
+L’écran d’accueil est affiché dans App.js via le composant WelcomeScreen.
 
-Lancer une application sur un émulateur ou un téléphone via Expo Go.
+## 🗂️ Structure initiale
+## 📄 WelcomeScreen.js (avant modification)
+import * as React from 'react';
+import { View, Text } from 'react-native';
 
-Comprendre la structure d’un projet Expo (App.js, dossier components, etc.).
+export default function WelcomeScreen() {
+  return (
+    <View style={{ flex: 1 }}>
+      <Text
+        style={{
+          padding: 40,
+          fontSize: 50,
+          color: '#EDEFEE',
+          textAlign: 'center',
+        }}
+      >
+        Bienvenue dans l’application Mobile Academy.
+        Ce texte d’accueil est assez long et dépasse la hauteur de l’écran.
+      </Text>
+    </View>
+  );
+}
 
-Créer des composants réutilisables dans des fichiers séparés.
+📄 App.js
+import * as React from 'react';
+import { View } from 'react-native';
 
-Utiliser les composants de base de React Native (View, Text).
+import AppHeader from './components/AppHeader';
+import AppFooter from './components/AppFooter';
+import WelcomeScreen from './WelcomeScreen';
 
-Appliquer des styles simples avec StyleSheet ou des objets style.
+export default function App() {
+  return (
+    <>
+      <View style={{ flex: 1, backgroundColor: '#495E57' }}>
+        <AppHeader />
+        <WelcomeScreen />
+      </View>
+      <AppFooter />
+    </>
+  );
+}
 
-Composer une interface avec plusieurs composants (mise en page verticale).
 
-🛠️ Prérequis
+⚠️ Problème : le texte est trop grand et ne peut pas être entièrement lu sans défilement.
 
-Avant de commencer, assure-toi d’avoir :
+🛠️ Étape 1 — Rendre l’écran défilant
+## 🎯 Objectif
 
-✅ Node.js installé (version LTS recommandée)
+Remplacer le composant View par ScrollView afin de permettre le défilement vertical.
 
-✅ npm ou yarn fonctionnel
+## ✅ Modifications
+import * as React from 'react';
+import { ScrollView, Text } from 'react-native';
 
-✅ Un éditeur de code (ex : Visual Studio Code)
+export default function WelcomeScreen() {
+  return (
+    <ScrollView style={{ flex: 1 }}>
+      <Text
+        style={{
+          padding: 40,
+          fontSize: 50,
+          color: '#EDEFEE',
+          textAlign: 'center',
+        }}
+      >
+        Bienvenue dans l’application Mobile Academy.
+        Ce texte est volontairement long afin de démontrer le défilement vertical.
+      </Text>
+    </ScrollView>
+  );
+}
 
-✅ L’application Expo Go installée sur un smartphone
-ou un émulateur Android / iOS configuré
+## 📝 Explication
 
+ScrollView permet de faire défiler le contenu.
+
+flex: 1 permet au composant d’occuper toute la hauteur disponible.
+
+Le défilement s’active automatiquement lorsque le contenu dépasse la taille de l’écran.
+
+🎨 Étape 2 — Personnaliser la barre de défilement
+🎯 Objectif
+
+Rendre l’indicateur de défilement blanc pour assurer une bonne visibilité sur fond sombre.
+
+## ✅ Modification
+<ScrollView indicatorStyle="white" style={{ flex: 1 }}>
+
+📝 Explication
+
+indicatorStyle="white" force la couleur de la barre de défilement.
+
+Cela améliore le contraste et la lisibilité sur un fond foncé.
+
+## ▶️ Étape 3 — Tester l’application
 🚀 Lancer le projet
-npx create-expo-app my-app
-cd my-app
-npm start
+npm install
+npx expo start
 
+🔍 Vérifications
 
-<img width="1366" height="728" alt="localhost_8081 - Google Chrome 08_01_2026 23_49_58" src="https://github.com/user-attachments/assets/8baf05e9-26cb-4f91-8279-d86ac50cf462" />
-<img width="1366" height="728" alt="localhost_8081 - Google Chrome 09_01_2026 00_47_09" src="https://github.com/user-attachments/assets/e5817d56-d101-4e37-b2c8-01a3582f5609" />
+Ouvrir l’application sur un émulateur ou un smartphone.
 
+Faire défiler le texte verticalement.
+
+Vérifier que tout le contenu est accessible.
+
+Observer la barre de défilement blanche.
+
+Vérifier la fluidité du défilement.
+
+## 📌 Récapitulatif
+
+À la fin de ce lab :
+
+✅ Le contenu long est affiché dans un ScrollView.
+✅ Le texte n’est plus tronqué.
+✅ Le défilement est fluide et ergonomique.
+✅ L’indicateur de scroll est visible sur fond sombre.
+✅ Cette approche est réutilisable pour tout écran contenant beaucoup de contenu.
+
+## 🎓 Compétences validées
+
+Choisir le bon composant conteneur (View vs ScrollView).
+
+Configurer les propriétés essentielles (style, indicatorStyle).
+
+Tester le comportement d’une interface mobile.
+
+Structurer une interface React Native simple et efficace.
+<img width="1366" height="728" alt="localhost_8081 - Google Chrome 09_01_2026 13_58_36" src="https://github.com/user-attachments/assets/1999091a-6dba-4b17-9a1e-c5b0363914ee" />
